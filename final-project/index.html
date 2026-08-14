@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <meta
+    name="description"
+    content="Browse, search, filter, and manage a directory of college students."
+  >
+
+  <title>Campus Connect Student Directory</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="dist/types.js" defer></script>
+  <script src="dist/data.js" defer></script>
+  <script src="dist/render.js" defer></script>
+  <script src="dist/app.js" defer></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <a
+    href="#main-content"
+    class="skip-link"
+  >
+    Skip to main content
+  </a>
+
+  <header class="bg-emerald-800 text-white shadow-lg">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="font-semibold uppercase tracking-[0.25em] text-emerald-200">
+        Student Success Starts Here
+      </p>
+
+      <h1 class="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+        Campus Connect
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-emerald-50">
+        Discover student talent, explore academic programs, and connect with
+        the people building tomorrow.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section
+      aria-labelledby="directory-heading"
+      class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+    >
+      <div
+        class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p class="font-bold uppercase tracking-wider text-emerald-700">
+            Meet the students
+          </p>
+
+          <h2
+            id="directory-heading"
+            class="mt-1 text-3xl font-black text-slate-900"
+          >
+            Student Directory
+          </h2>
+        </div>
+
+        <output
+          id="result-count"
+          aria-live="polite"
+          class="rounded-full bg-emerald-100 px-4 py-2 font-bold text-emerald-900"
+        >
+          Showing 0 of 0 students
+        </output>
+      </div>
+
+      <div
+        class="mt-8 grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-3"
+      >
+        <div>
+          <label
+            for="search-input"
+            class="mb-2 block text-sm font-bold text-slate-700"
+          >
+            Search by name or skill
+          </label>
+
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search students..."
+            autocomplete="off"
+            class="form-control"
+          >
+
+          <p class="mt-2 text-xs text-slate-500">
+            Tip: Press <kbd>/</kbd> anywhere to focus search.
+          </p>
+        </div>
+
+        <div>
+          <label
+            for="program-filter"
+            class="mb-2 block text-sm font-bold text-slate-700"
+          >
+            Filter by program
+          </label>
+
+          <select id="program-filter" class="form-control">
+            <option value="All">All Programs</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Networking">Networking</option>
+            <option value="Application Development">
+              Application Development
+            </option>
+            <option value="Information Technology">
+              Information Technology
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            for="sort-select"
+            class="mb-2 block text-sm font-bold text-slate-700"
+          >
+            Sort students
+          </label>
+
+          <select id="sort-select" class="form-control">
+            <option value="default">Default order</option>
+            <option value="name-ascending">Name: A to Z</option>
+            <option value="name-descending">Name: Z to A</option>
+            <option value="year-ascending">Class year: First to Last</option>
+            <option value="year-descending">Class year: Last to First</option>
+          </select>
+        </div>
+      </div>
+
+      <div
+        id="directory"
+        class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <div
+          class="col-span-full rounded-2xl border-2 border-dashed border-emerald-200 bg-white px-6 py-16 text-center"
+        >
+          <p class="text-lg font-bold text-slate-700">
+            Loading student directory...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="form-heading"
+      class="border-y border-emerald-100 bg-emerald-50"
+    >
+      <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="font-bold uppercase tracking-wider text-emerald-700">
+            Grow the community
+          </p>
+
+          <h2
+            id="form-heading"
+            class="mt-1 text-3xl font-black text-slate-900"
+          >
+            Add a Student
+          </h2>
+
+          <p class="mx-auto mt-3 max-w-2xl text-slate-600">
+            Complete the form below to add another student to the directory.
+            Fields marked with an asterisk are required.
+          </p>
+        </div>
+
+        <form
+          id="student-form"
+          class="mt-10 space-y-8 rounded-3xl border border-emerald-100 bg-white p-6 shadow-xl sm:p-10"
+        >
+          <div
+            id="form-message"
+            class="hidden rounded-xl border px-4 py-3 font-semibold"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <fieldset id="personal-fieldset">
+            <legend class="text-xl font-black text-slate-900">
+              Personal Information
+            </legend>
+
+            <div class="mt-5 grid gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  id="first-name-label"
+                  for="first-name"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  First name <span aria-hidden="true">*</span>
+                </label>
+
+                <input
+                  id="first-name"
+                  name="firstName"
+                  type="text"
+                  autocomplete="given-name"
+                  aria-describedby="first-name-error"
+                  class="form-control"
+                  required
+                >
+
+                <p
+                  id="first-name-error"
+                  class="validation-message hidden"
+                >
+                  <span aria-hidden="true">⚠</span>
+                  Please enter the student's first name.
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="last-name"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Last name <span aria-hidden="true">*</span>
+                </label>
+
+                <input
+                  id="last-name"
+                  name="lastName"
+                  type="text"
+                  autocomplete="family-name"
+                  aria-describedby="last-name-error"
+                  class="form-control"
+                  required
+                >
+
+                <p
+                  id="last-name-error"
+                  class="validation-message hidden"
+                >
+                  <span aria-hidden="true">⚠</span>
+                  Please enter the student's last name.
+                </p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label
+                  for="email"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Email address <span aria-hidden="true">*</span>
+                </label>
+
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="student@example.edu"
+                  class="form-control"
+                  required
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset
+            id="academic-fieldset"
+            class="border-t border-slate-200 pt-8"
+          >
+            <legend class="text-xl font-black text-slate-900">
+              Academic Information
+            </legend>
+
+            <div class="mt-5 grid gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="program"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Program <span aria-hidden="true">*</span>
+                </label>
+
+                <select
+                  id="program"
+                  name="program"
+                  class="form-control"
+                  required
+                >
+                  <option value="">Select a program</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Networking">Networking</option>
+                  <option value="Application Development">
+                    Application Development
+                  </option>
+                  <option value="Information Technology">
+                    Information Technology
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="class-year"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Class year <span aria-hidden="true">*</span>
+                </label>
+
+                <select
+                  id="class-year"
+                  name="classYear"
+                  class="form-control"
+                  required
+                >
+                  <option value="">Select a class year</option>
+                  <option value="Freshman">Freshman</option>
+                  <option value="Sophomore">Sophomore</option>
+                  <option value="Junior">Junior</option>
+                  <option value="Senior">Senior</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="gpa"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  GPA
+                </label>
+
+                <input
+                  id="gpa"
+                  name="gpa"
+                  type="number"
+                  min="0"
+                  max="4"
+                  step="0.1"
+                  placeholder="3.5"
+                  class="form-control"
+                >
+              </div>
+
+              <div>
+                <label
+                  for="skills"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Skills
+                </label>
+
+                <input
+                  id="skills"
+                  name="skills"
+                  type="text"
+                  list="skill-options"
+                  placeholder="HTML, CSS, TypeScript"
+                  class="form-control"
+                >
+
+                <datalist id="skill-options"></datalist>
+
+                <p class="mt-2 text-sm text-slate-500">
+                  Separate multiple skills with commas.
+                </p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset
+            id="profile-fieldset"
+            class="border-t border-slate-200 pt-8"
+          >
+            <legend class="text-xl font-black text-slate-900">
+              Profile Details
+            </legend>
+
+            <div class="mt-5 space-y-6">
+              <div>
+                <div class="mb-2 flex items-center justify-between gap-4">
+                  <label
+                    for="bio"
+                    class="block font-bold text-slate-700"
+                  >
+                    Student biography <span aria-hidden="true">*</span>
+                  </label>
+
+                  <output
+                    id="bio-count"
+                    for="bio"
+                    class="text-sm font-semibold text-slate-500"
+                  >
+                    0 / 300 characters
+                  </output>
+                </div>
+
+                <textarea
+                  id="bio"
+                  name="bio"
+                  rows="5"
+                  maxlength="300"
+                  placeholder="Tell us about the student's interests and goals."
+                  class="form-control resize-y"
+                  required
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  for="photo-url"
+                  class="mb-2 block font-bold text-slate-700"
+                >
+                  Photo URL
+                </label>
+
+                <input
+                  id="photo-url"
+                  name="photoUrl"
+                  type="url"
+                  placeholder="https://example.com/photo.jpg"
+                  class="form-control"
+                >
+
+                <p class="mt-2 text-sm text-slate-500">
+                  Optional. An initials avatar appears when no photo is supplied.
+                </p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div
+            class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-8 sm:flex-row sm:justify-end"
+          >
+            <button
+              id="reset-button"
+              type="reset"
+              class="rounded-xl border-2 border-slate-300 bg-white px-6 py-3 font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600 focus-visible:ring-offset-2"
+            >
+              Reset Form
+            </button>
+
+            <button
+              id="save-button"
+              type="submit"
+              class="rounded-xl bg-emerald-700 px-6 py-3 font-bold text-white shadow transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+            >
+              Save Student
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-center sm:px-6 md:flex-row md:items-center md:justify-between md:text-left lg:px-8"
+    >
+      <p class="font-bold text-white">Campus Connect</p>
+      <p>Student Directory Final Project &copy; 2026 Alec Edgecombe</p>
+    </div>
+  </footer>
+</body>
+</html>

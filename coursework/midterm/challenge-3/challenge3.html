@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Hands-on Test 3
+      Challenge 3 - Upvote/Downvote
+
+      Author: Alec Edgecombe
+      Date: 7/26/2026
+
+      Filename: challenge3.html
+   -->
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Challenge 3 - Upvote/Downvote</title>
+
+   <!-- Tailwind CSS Play CDN -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+
+   <main class="bg-white rounded-xl shadow-lg p-8 w-full max-w-lg">
+      <div class="text-center">
+         <div class="text-6xl mb-4">🎧</div>
+
+         <h1 class="text-3xl font-bold text-gray-800 mb-2">
+            Wireless Headphones
+         </h1>
+
+         <p class="text-gray-600 mb-6">
+            These wireless headphones provide clear sound, comfortable
+            ear cushions, and up to 30 hours of battery life.
+         </p>
+      </div>
+
+      <section class="bg-gray-50 border border-gray-200 rounded-lg p-5">
+         <h2 class="text-xl font-semibold text-gray-800 text-center mb-4">
+            Would you recommend this product?
+         </h2>
+
+         <div class="flex justify-center gap-4">
+            <button
+               type="button"
+               id="upvoteButton"
+               class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-5 rounded-md"
+            >
+               👍 Thumbs Up
+            </button>
+
+            <button
+               type="button"
+               id="downvoteButton"
+               class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-5 rounded-md"
+            >
+               👎 Thumbs Down
+            </button>
+         </div>
+
+         <div class="grid grid-cols-2 gap-4 mt-6 text-center">
+            <div class="bg-green-100 rounded-md p-4">
+               <p class="text-sm font-medium text-green-800">
+                  Thumbs Up
+               </p>
+
+               <p id="upvoteCount" class="text-3xl font-bold text-green-700">
+                  0
+               </p>
+            </div>
+
+            <div class="bg-red-100 rounded-md p-4">
+               <p class="text-sm font-medium text-red-800">
+                  Thumbs Down
+               </p>
+
+               <p id="downvoteCount" class="text-3xl font-bold text-red-700">
+                  0
+               </p>
+            </div>
+         </div>
+
+         <p id="ratingMessage" class="text-center text-gray-600 mt-5">
+            No ratings have been submitted yet.
+         </p>
+      </section>
+   </main>
+
+   <script>
+      "use strict";
+
+      let upvotes = 0;
+      let downvotes = 0;
+
+      const upvoteButton = document.getElementById("upvoteButton");
+      const downvoteButton = document.getElementById("downvoteButton");
+      const upvoteCount = document.getElementById("upvoteCount");
+      const downvoteCount = document.getElementById("downvoteCount");
+      const ratingMessage = document.getElementById("ratingMessage");
+
+      upvoteButton.addEventListener("click", function() {
+         upvotes++;
+         upvoteCount.textContent = upvotes;
+         ratingMessage.textContent = "Thanks for the thumbs-up!";
+         ratingMessage.className =
+            "text-center text-green-600 font-medium mt-5";
+      });
+
+      downvoteButton.addEventListener("click", function() {
+         downvotes++;
+         downvoteCount.textContent = downvotes;
+         ratingMessage.textContent = "Thanks for the thumbs-down!";
+         ratingMessage.className =
+            "text-center text-red-600 font-medium mt-5";
+      });
+   </script>
+</body>
+</html>

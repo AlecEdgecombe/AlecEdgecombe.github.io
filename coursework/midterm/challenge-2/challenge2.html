@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Hands-on Test 3
+      Challenge 2 - Todo App
+
+      Author: Alec Edgecombe
+      Date: 7/26/2026
+
+      Filename: challenge2.html
+   -->
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Challenge 2 - Todo App</title>
+
+   <!-- Tailwind CSS Play CDN -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+
+   <main class="bg-white rounded-xl shadow-lg p-8 w-full max-w-xl">
+      <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">
+         My Todo List
+      </h1>
+
+      <p class="text-gray-500 text-center mb-6">
+         Add tasks to your list and remove them when finished.
+      </p>
+
+      <form id="todoForm" class="flex gap-3 mb-4">
+         <label for="taskInput" class="sr-only">New task</label>
+
+         <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter a new task"
+            class="border border-gray-300 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+         >
+
+         <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md whitespace-nowrap"
+         >
+            Add Task
+         </button>
+      </form>
+
+      <p id="message" class="text-red-600 font-medium mb-4 min-h-6"></p>
+
+      <ul id="todoList" class="space-y-3"></ul>
+   </main>
+
+   <script>
+      "use strict";
+
+      // Each task is represented as a string.
+      const tasks = [
+         "Complete JavaScript homework",
+         "Study for the upcoming test",
+         "Walk the dogs",
+         "Clean my room",
+         "Prepare dinner"
+      ];
+
+      const todoForm = document.getElementById("todoForm");
+      const taskInput = document.getElementById("taskInput");
+      const todoList = document.getElementById("todoList");
+      const message = document.getElementById("message");
+
+      // Display all tasks currently stored in the array.
+      function displayTasks() {
+         todoList.innerHTML = "";
+
+         tasks.forEach(function(task, index) {
+            const listItem = document.createElement("li");
+
+            listItem.className =
+               "bg-gray-50 border border-gray-200 rounded-md p-3 " +
+               "flex items-center justify-between gap-4";
+
+            const taskText = document.createElement("span");
+            taskText.textContent = task;
+            taskText.className = "text-gray-800 break-words";
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "Remove";
+            removeButton.type = "button";
+            removeButton.className =
+               "bg-red-600 hover:bg-red-700 text-white font-semibold " +
+               "py-1 px-3 rounded-md";
+
+            removeButton.addEventListener("click", function() {
+               removeTask(index);
+            });
+
+            listItem.appendChild(taskText);
+            listItem.appendChild(removeButton);
+            todoList.appendChild(listItem);
+         });
+      }
+
+      // Remove one task and immediately update the displayed list.
+      function removeTask(index) {
+         tasks.splice(index, 1);
+         displayTasks();
+      }
+
+      // Add a new task when the form is submitted.
+      todoForm.addEventListener("submit", function(event) {
+         event.preventDefault();
+
+         const newTask = taskInput.value.trim();
+
+         if (newTask === "") {
+            message.textContent = "Please enter a task before adding it.";
+            return;
+         }
+
+         tasks.push(newTask);
+         message.textContent = "";
+         taskInput.value = "";
+
+         displayTasks();
+         taskInput.focus();
+      });
+
+      // Display the five starting tasks when the page loads.
+      displayTasks();
+   </script>
+</body>
+</html>

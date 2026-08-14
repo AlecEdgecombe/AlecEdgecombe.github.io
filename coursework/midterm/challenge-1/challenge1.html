@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Hands-on Test 3
+      Challenge 1 - Login Page
+
+      Author: Alec Edgecombe
+      Date: 7/26/2026
+
+      Filename: challenge1.html
+   -->
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Challenge 1 - Login Page</title>
+
+   <!-- Tailwind CSS Play CDN -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+
+   <main class="bg-white rounded-xl shadow-lg p-8 w-full max-w-md">
+      <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">
+         Welcome Back
+      </h1>
+
+      <p class="text-gray-500 text-center mb-6">
+         Enter your account information to log in.
+      </p>
+
+      <form id="loginForm" class="space-y-5" novalidate>
+         <div>
+            <label for="email" class="block text-gray-700 font-medium mb-2">
+               Email
+            </label>
+
+            <input
+               id="email"
+               name="email"
+               type="email"
+               autocomplete="email"
+               class="border border-gray-300 rounded-md px-3 py-2 w-full"
+            >
+         </div>
+
+         <div>
+            <label for="password" class="block text-gray-700 font-medium mb-2">
+               Password
+            </label>
+
+            <input
+               id="password"
+               name="password"
+               type="password"
+               autocomplete="password"
+               class="border border-gray-300 rounded-md px-3 py-2 w-full"
+            >
+         </div>
+
+         <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md"
+         >
+            Log In
+         </button>
+
+         <p id="message" class="font-medium text-center min-h-6"></p>
+      </form>
+   </main>
+
+   <script>
+      "use strict";
+
+      const loginForm = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const message = document.getElementById("message");
+
+      loginForm.addEventListener("submit", function(event) {
+         event.preventDefault();
+
+         const email = emailInput.value.trim();
+         const password = passwordInput.value;
+
+         message.classList.remove("text-red-600", "text-green-600");
+
+         if (email === "" || password === "") {
+            message.textContent =
+               "You seem to have forgotten your username or password.";
+
+            message.classList.add("text-red-600");
+         } else if (
+            email === "admin@example.com" &&
+            password === "password"
+         ) {
+            message.textContent = "Welcome back Admin!";
+            message.classList.add("text-green-600");
+         } else {
+            message.textContent =
+               "That email and password doesn't seem to be right. Try again.";
+
+            message.classList.add("text-red-600");
+         }
+      });
+   </script>
+</body>
+</html>
